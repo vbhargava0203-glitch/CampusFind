@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.data/
+.cache/
+work/
+*.log
+coverage/
+postman/*private*.json
+evidence/*raw*.json

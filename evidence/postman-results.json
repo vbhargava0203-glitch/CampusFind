@@ -1,0 +1,667 @@
+{
+  "executedAt": "2026-10-18T13:18:22.851Z",
+  "environment": "Dedicated local MongoDB replica set and real Express HTTP server",
+  "runner": "Newman",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 36,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 73,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 36,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 36,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 36,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 81,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 72,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "requests": [
+    {
+      "name": "00 Initialise session and test run",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 96,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "01 Load configured locations",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 33,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 Invalid registration input",
+      "method": "POST",
+      "status": 400,
+      "responseTimeMs": 515,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Validation details supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 Successful owner registration",
+      "method": "POST",
+      "status": 201,
+      "responseTimeMs": 596,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Public role is user",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 Create authenticated item",
+      "method": "POST",
+      "status": 201,
+      "responseTimeMs": 283,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 Retrieve created item",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Item belongs to owner",
+          "passed": true
+        },
+        {
+          "name": "No public email or evidence",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 Combined search filter and date sorting",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 51,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Exactly the test item matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 Authorized item update",
+      "method": "PATCH",
+      "status": 200,
+      "responseTimeMs": 80,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 Verify updated item",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 33,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Title persisted",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 Self claim rejection",
+      "method": "POST",
+      "status": 409,
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 Normal user forbidden from admin",
+      "method": "GET",
+      "status": 403,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 Logout owner",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 38,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 Unauthorized dashboard request",
+      "method": "GET",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 Refresh anonymous CSRF",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 Incorrect login credentials",
+      "method": "POST",
+      "status": 401,
+      "responseTimeMs": 513,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 Register second user",
+      "method": "POST",
+      "status": 201,
+      "responseTimeMs": 545,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 Forbidden update by different user",
+      "method": "PATCH",
+      "status": 403,
+      "responseTimeMs": 37,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "17 Successful private claim submission",
+      "method": "POST",
+      "status": 201,
+      "responseTimeMs": 64,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "18 Duplicate active claim rejection",
+      "method": "POST",
+      "status": 409,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "19 Claimant cannot list competing private evidence",
+      "method": "GET",
+      "status": 403,
+      "responseTimeMs": 23,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "20 Claimant can see own response",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 48,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Own claim is returned",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "21 Claimant cannot approve",
+      "method": "PATCH",
+      "status": 403,
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "22 Logout claimant",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 23,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "23 Refresh anonymous CSRF",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "24 Successful owner login",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 545,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "25 Owner reviews received claim",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 30,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "26 Authorized claim approval",
+      "method": "PATCH",
+      "status": 200,
+      "responseTimeMs": 51,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "27 Approval reserves without claiming recovery",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Reserved before handover",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "28 Confirm physical recovery",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 50,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "29 Verify recovered status",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 39,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "Recovered after handover",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "30 Owner logout",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 24,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "31 Refresh anonymous CSRF",
+      "method": "GET",
+      "status": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "32 Claimant login",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 558,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "33 Prevent claim after recovery",
+      "method": "POST",
+      "status": 409,
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "34 Final logout",
+      "method": "POST",
+      "status": 200,
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "35 Protected access removed",
+      "method": "GET",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Consistent JSON envelope",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

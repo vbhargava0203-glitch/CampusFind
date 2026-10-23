@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f43">
+  <meta name="description" content="Report lost belongings, share found items, and follow recovery requests with CampusFind.">
+  <title>CampusFind · Sai University Lost & Found Portal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="CampusFind home"><span class="brand-mark" aria-hidden="true">c<span>f</span></span><span>CampusFind<small>Sai University Lost & Found Portal</small></span></a>
+      <button class="menu-toggle secondary" id="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation" aria-label="Main navigation"><a href="/browse">Browse items</a><a href="/report">Report an item</a><span id="account-nav"></span></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><div class="container loading" role="status">Loading CampusFind…</div></main>
+  <footer class="site-footer"><div class="container footer-grid"><a class="brand" href="/">CampusFind</a><p>A little care. A familiar belonging. A happy reunion.</p><span>Sai University · Student project</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Confirm action</h2><p id="confirm-message"></p><div class="actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm">Confirm</button></div></form></dialog>
+</body>
+</html>

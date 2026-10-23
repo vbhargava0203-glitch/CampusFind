@@ -1,0 +1,214 @@
+(node:32788) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+CampusFind complete API workflow
+
+→ 00 Initialise session and test run
+  GET http://127.0.0.1:60706/api/auth/me [200 OK, 1.2kB, 96ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 01 Load configured locations
+  GET http://127.0.0.1:60706/api/config [200 OK, 1.12kB, 33ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 02 Invalid registration input
+  POST http://127.0.0.1:60706/api/auth/register [400 Bad Request, 1.23kB, 515ms]
+  √  HTTP 400
+  √  Consistent JSON envelope
+  √  Validation details supplied
+
+→ 03 Successful owner registration
+  POST http://127.0.0.1:60706/api/auth/register [201 Created, 1.36kB, 596ms]
+  √  HTTP 201
+  √  Consistent JSON envelope
+  √  Public role is user
+
+→ 04 Create authenticated item
+  POST http://127.0.0.1:60706/api/items [201 Created, 976B, 283ms]
+  √  HTTP 201
+  √  Consistent JSON envelope
+
+→ 05 Retrieve created item
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [200 OK, 1.38kB, 35ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Item belongs to owner
+  √  No public email or evidence
+
+→ 06 Combined search filter and date sorting
+  GET http://127.0.0.1:60706/api/items?q=1792329494746-66646e2b&category=Books%20%26%20Stationery&type=found&location=Sample Library&sort=recent-date&page=1&limit=1 [200 OK, 1.4kB, 51ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Exactly the test item matches
+
+→ 07 Authorized item update
+  PATCH http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [200 OK, 969B, 80ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 08 Verify updated item
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [200 OK, 1.39kB, 33ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Title persisted
+
+→ 09 Self claim rejection
+  POST http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [409 Conflict, 972B, 36ms]
+  √  HTTP 409
+  √  Consistent JSON envelope
+
+→ 10 Normal user forbidden from admin
+  GET http://127.0.0.1:60706/api/admin/stats [403 Forbidden, 964B, 22ms]
+  √  HTTP 403
+  √  Consistent JSON envelope
+
+→ 11 Logout owner
+  POST http://127.0.0.1:60706/api/auth/logout [200 OK, 1.04kB, 38ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 12 Unauthorized dashboard request
+  GET http://127.0.0.1:60706/api/dashboard [401 Unauthorized, 964B, 5ms]
+  √  HTTP 401
+  √  Consistent JSON envelope
+
+→ 13 Refresh anonymous CSRF
+  GET http://127.0.0.1:60706/api/auth/me [200 OK, 1.2kB, 19ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 14 Incorrect login credentials
+  POST http://127.0.0.1:60706/api/auth/login [401 Unauthorized, 968B, 513ms]
+  √  HTTP 401
+  √  Consistent JSON envelope
+
+→ 15 Register second user
+  POST http://127.0.0.1:60706/api/auth/register [201 Created, 1.36kB, 545ms]
+  √  HTTP 201
+  √  Consistent JSON envelope
+
+→ 16 Forbidden update by different user
+  PATCH http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [403 Forbidden, 984B, 37ms]
+  √  HTTP 403
+  √  Consistent JSON envelope
+
+→ 17 Successful private claim submission
+  POST http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [201 Created, 1.33kB, 64ms]
+  √  HTTP 201
+  √  Consistent JSON envelope
+
+→ 18 Duplicate active claim rejection
+  POST http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [409 Conflict, 983B, 34ms]
+  √  HTTP 409
+  √  Consistent JSON envelope
+
+→ 19 Claimant cannot list competing private evidence
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [403 Forbidden, 984B, 23ms]
+  √  HTTP 403
+  √  Consistent JSON envelope
+
+→ 20 Claimant can see own response
+  GET http://127.0.0.1:60706/api/claims/mine [200 OK, 1.38kB, 48ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Own claim is returned
+
+→ 21 Claimant cannot approve
+  PATCH http://127.0.0.1:60706/api/claims/6ad4c71b5d1c08977ac64cb2/status [403 Forbidden, 984B, 35ms]
+  √  HTTP 403
+  √  Consistent JSON envelope
+
+→ 22 Logout claimant
+  POST http://127.0.0.1:60706/api/auth/logout [200 OK, 1.04kB, 23ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 23 Refresh anonymous CSRF
+  GET http://127.0.0.1:60706/api/auth/me [200 OK, 1.2kB, 22ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 24 Successful owner login
+  POST http://127.0.0.1:60706/api/auth/login [200 OK, 1.33kB, 545ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 25 Owner reviews received claim
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [200 OK, 1.32kB, 30ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 26 Authorized claim approval
+  PATCH http://127.0.0.1:60706/api/claims/6ad4c71b5d1c08977ac64cb2/status [200 OK, 1.47kB, 51ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 27 Approval reserves without claiming recovery
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [200 OK, 1.4kB, 22ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Reserved before handover
+
+→ 28 Confirm physical recovery
+  POST http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/confirm-recovery [200 OK, 996B, 50ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 29 Verify recovered status
+  GET http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94 [200 OK, 1.4kB, 39ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+  √  Recovered after handover
+
+→ 30 Owner logout
+  POST http://127.0.0.1:60706/api/auth/logout [200 OK, 1.04kB, 24ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 31 Refresh anonymous CSRF
+  GET http://127.0.0.1:60706/api/auth/me [200 OK, 1.2kB, 19ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 32 Claimant login
+  POST http://127.0.0.1:60706/api/auth/login [200 OK, 1.34kB, 558ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 33 Prevent claim after recovery
+  POST http://127.0.0.1:60706/api/items/6ad4c7185d1c08977ac64c94/claims [409 Conflict, 974B, 35ms]
+  √  HTTP 409
+  √  Consistent JSON envelope
+
+→ 34 Final logout
+  POST http://127.0.0.1:60706/api/auth/logout [200 OK, 1.04kB, 36ms]
+  √  HTTP 200
+  √  Consistent JSON envelope
+
+→ 35 Protected access removed
+  GET http://127.0.0.1:60706/api/claims/mine [401 Unauthorized, 964B, 5ms]
+  √  HTTP 401
+  √  Consistent JSON envelope
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 36 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 72 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 81 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 8.1s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 7.84kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 127ms [min: 5ms, max: 596ms, s.d.: 192ms] │
+└──────────────────────────────────────────────────────────────────┘

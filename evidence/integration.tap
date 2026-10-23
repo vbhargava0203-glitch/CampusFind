@@ -1,0 +1,41 @@
+
+> campusfind@1.0.0 test
+> node --test --test-concurrency=1 tests/integration.test.js
+
+✔ 01 invalid registration returns field details and never accepts an injected role (1389.2702ms)
+✔ 02 registration hashes passwords, regenerates session, returns no hash, and sets HttpOnly SameSite cookie (2433.4231ms)
+✔ 03 duplicate email rejected; malformed IDs and missing resources handled (497.6083ms)
+✔ 04 logout destroys access; incorrect login denied; correct login regenerates token (972.4236ms)
+✔ 05 CSRF and cross-origin protection reject missing, invalid and Unicode tokens (41.5157ms)
+✔ 06 anonymous writes require authentication; protected HTML redirects; normal users cannot access admin page or API (72.9897ms)
+✔ 07 create a report; reject invalid dates, categories, locations and mass assignment (159.2094ms)
+✔ 08 combined keyword/category/location/type/date sort and pagination return matching database records (110.8569ms)
+✔ 09 ownership is enforced for update/delete, safe update works and fields are allowlisted (96.4242ms)
+✔ 10 images are decoded, re-encoded and persisted; SVG, spoofed and oversized files rejected (227.7373ms)
+✔ 11 self-claims and duplicate active claims rejected; another user can submit private evidence (104.9952ms)
+✔ 12 evidence limited to claimant, owner and admin; listing edits with claim history prevented (102.8787ms)
+✔ 13 claimant cannot decide response; recovery cannot occur before approval (38.1496ms)
+✔ 14 simultaneous approvals yield exactly one approval and one conflict (46.7115ms)
+✔ 15 reservation blocks new claims and arbitrary reopen; recovery closes competing responses atomically (118.678ms)
+✔ 16 lost listing receives recovery response; reject frees unique active constraint; close rejects pending and reopen works (160.3252ms)
+✔ 17 deletion removes an unclaimed item; admin statistics match MongoDB (126.8352ms)
+✔ 18 real server process restart retains MongoDB records and authenticated sessions (6165.3852ms)
+12 sample items ensured; existing records preserved. Sample account has a random, unavailable password.
+12 sample items ensured; existing records preserved. Sample account has a random, unavailable password.
+✔ 19 seed is opt-in, idempotent, non-destructive, and forbidden in production (557.6313ms)
+✔ 20 authentication rate limiting and security headers are active (487.577ms)
+✔ 21 reset requires admin access, CSRF, exact confirmation and the current password; denials preserve data (525.9566ms)
+Request failed: Error 
+✔ 22 failed reset transaction rolls back all deletions and keeps sessions usable (472.6376ms)
+✔ 23 reset drains active mutations and prevents queued mutations from overtaking it (0.8811ms)
+✔ 24 reset atomically deletes reports, images, claims and other accounts, revokes old sessions and retains only the acting admin (1942.4463ms)
+Sample seeding skipped: an administrator reset has disabled it for this database.
+✔ 25 reconnect and sample seeding preserve the empty reset database; the retained admin can create new reports (77.6438ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24723.8469

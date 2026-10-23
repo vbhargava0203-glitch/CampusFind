@@ -1,0 +1,38 @@
+{
+  "name": "campusfind",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sai University Lost & Found Portal assessment",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo": "node scripts/local-demo.js",
+    "seed": "node scripts/seed.js",
+    "admin:create": "node scripts/create-admin.js",
+    "test": "node --test --test-concurrency=1 tests/integration.test.js",
+    "test:postman": "node scripts/run-postman.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.19.1",
+    "multer": "^2.0.2",
+    "sharp": "^0.35.5",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.3",
+    "newman": "^6.2.1",
+    "supertest": "^7.1.4"
+  }
+}
