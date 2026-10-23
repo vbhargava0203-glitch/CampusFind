@@ -141,3 +141,7 @@ Full transition table: `docs/ARCHITECTURE.md`. Route list: `docs/API.md`. Deploy
 ## AI assistance and individual work
 
 AI assistance was used to generate and revise implementation code, tests, documentation, and report content. Automated verification was executed in the development environment. The student must review and personalise the project, comply with the instructor's AI-use rules, and explain the actual code during the individual demonstration and viva. Do not claim sole unaided authorship or verified university approval.
+
+## College logo
+
+The Sai University image in public/assets/sai-university-logo.png was supplied by the student on 23 October 2026 and is used in the application header and report cover.

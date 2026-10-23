@@ -10,6 +10,8 @@ Project title: Campus Lost and Found Portal
 
 Application name: CampusFind — Sai University Lost & Found Portal
 
+![Sai University logo supplied by the student](../public/assets/sai-university-logo.png)
+
 Student name: [To be supplied]  
 Roll number: [To be supplied]  
 Instructor: [To be supplied]  
@@ -162,9 +164,9 @@ The full evidence table records every collection request, expected HTTP status, 
 
 ## Application screenshots and browser verification
 
-The saved screenshots were taken from the actual local application with MongoDB data. Report and claim evidence shown in them is fictional test data. Counts reflect the database at capture time and may differ as later test records are added. No screenshot represents a deployed application.
+The saved screenshots were taken from the actual local application with MongoDB data. Report and claim evidence shown in them is fictional test data. Counts reflect the database at capture time and may differ as later test records are added. The college logo supplied by the student was added on 23 October 2026; earlier workflow screenshots retain the previous application mark. No screenshot represents a deployed application.
 
-![Desktop home](../evidence/home-overview.jpg)
+![Desktop home](../evidence/home-college-logo.jpg)
 
 Figure 1. Desktop home page with report actions and database-backed counts.
 
@@ -231,4 +233,5 @@ CampusFind provides a complete locally tested implementation of a campus lost-an
 ## AI assistance disclosure
 
 AI assistance was used to generate and revise application source code, test cases, documentation, and this report-content draft. Automated API tests and browser checks were executed in the development environment; the included evidence reflects those runs. The student must review, understand, personalise and be able to explain the submitted implementation and make modifications independently during the viva. Disclosure wording should be aligned with the instructor's rules. This statement does not claim unaided authorship, official university approval, a real campus recovery, or a completed cloud deployment.
+
 
